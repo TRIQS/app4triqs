@@ -2,8 +2,13 @@
 #
 # TRIQS documentation build configuration file
 
+import os
 import sys
-sys.path.insert(0, "@CMAKE_CURRENT_SOURCE_DIR@/sphinxext")
+
+from app4triqs import __version__
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(_HERE, "sphinxext"))
 
 # exclude these folders from scanning by sphinx
 exclude_patterns = ['_templates']
@@ -47,8 +52,8 @@ source_suffix = {
 autosummary_generate = True
 autosummary_imported_members = False
 
-project = '@PROJECT_NAME@'
-version = '@BRANCH_FOR_DOC@'
+project = 'app4triqs'
+version = __version__
 
 # this makes the current project version available as var in every rst file
 rst_epilog = """
@@ -60,7 +65,7 @@ version = version,
 copyright = '2018-2021 The Simons Foundation, authors: A. Hampel, O. Parcollet, D. Simons, H. Strand, N. Wentzell'
 
 mathjax_path = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=default"
-templates_path = ['@CMAKE_CURRENT_SOURCE_DIR@/_templates']
+templates_path = [os.path.join(_HERE, '_templates')]
 
 # this requires the sphinx_rtd_theme to be installed via pip
 html_theme = 'sphinx_rtd_theme'
@@ -71,10 +76,10 @@ html_style = 'css/custom.css'
 # rel="canonical" link. Setting this in *every* version build (unstable, X.Y.x,
 # ...) consolidates ranking signals onto the latest/ docs so they are preferred
 # over older versions in search results.
-html_baseurl = 'https://triqs.github.io/@PROJECT_NAME@/latest/'
+html_baseurl = 'https://triqs.github.io/app4triqs/latest/'
 
-html_favicon = '@CMAKE_CURRENT_SOURCE_DIR@/_static/triqs_logo/triqs_favicon.ico'
-#html_logo = '@CMAKE_CURRENT_SOURCE_DIR@/logos/logo.png'
+html_favicon = os.path.join(_HERE, '_static/triqs_logo/triqs_favicon.ico')
+#html_logo = os.path.join(_HERE, 'logos/logo.png')
 
 # options for the the rtd theme
 html_theme_options = {
@@ -95,22 +100,22 @@ html_theme_options = {
 html_show_sphinx = False
 
 html_context = {
-    'header_title': '@PROJECT_NAME@',
+    'header_title': 'app4triqs',
     # Version switcher flyout (rendered by _templates/versions.html, which
     # overrides the empty versions.html shipped by sphinx_rtd_theme 3.x). The
     # list is static -- update it when a new release line is published.
     'current_version': version,
     'versions': [
-        ['unstable', 'https://triqs.github.io/@PROJECT_NAME@/unstable/'],
-        ['4.0.x',    'https://triqs.github.io/@PROJECT_NAME@/4.0.x/'],
-        ['3.3.x',    'https://triqs.github.io/@PROJECT_NAME@/3.3.x/'],
+        ['unstable', 'https://triqs.github.io/app4triqs/unstable/'],
+        ['4.0.x',    'https://triqs.github.io/app4triqs/4.0.x/'],
+        ['3.3.x',    'https://triqs.github.io/app4triqs/3.3.x/'],
     ],
 }
 
-html_static_path = ['@CMAKE_CURRENT_SOURCE_DIR@/_static']
+html_static_path = [os.path.join(_HERE, '_static')]
 html_sidebars = {'index': ['sideb.html', 'searchbox.html']}
 
-htmlhelp_basename = '@PROJECT_NAME@doc'
+htmlhelp_basename = 'app4triqsdoc'
 
 # Plot options
 plot_include_source = True
